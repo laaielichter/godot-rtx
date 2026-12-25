@@ -39,7 +39,8 @@ before sharing it.
     python3 misc/operator_race/run_tests.py old=path/to/godot new=path/to/fixed/godot
 
 A name that starts with `old` is expected to crash. Export templates refuse `--path`; pack the project first and pass it
-with `--pck`. See [RESULTS.md](RESULTS.md) for the measured results.
+with `--pck`. `-- broad` runs many other kinds of code on several threads; use it with a `use_tsan=yes` build to look for similar bugs.
+See [RESULTS.md](RESULTS.md) for the measured results.
 
 ## Builds
 

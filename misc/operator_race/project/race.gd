@@ -40,8 +40,12 @@ func _ready() -> void:
 func _task(i: int) -> void:
 	lock.lock(); gate += 1; lock.unlock()
 	var end: int = Time.get_ticks_usec() + 20000
-	while gate < tasks and Time.get_ticks_usec() < end: pass
+	while _started() < tasks and Time.get_ticks_usec() < end: pass
 	results[i] = target.call("f", 2, 3)
+
+func _started() -> int:
+	lock.lock(); var n: int = gate; lock.unlock()
+	return n
 
 func _report(t: String) -> void:
 	print(t)
