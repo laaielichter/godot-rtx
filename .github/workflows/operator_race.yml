@@ -54,7 +54,7 @@ jobs:
     steps:
       - name: Install compiler
         run: |
-          dnf -y install --setopt=install_weak_deps=False bash curl findutils git python3-pip unzip which xz \
+          dnf -y install --setopt=install_weak_deps=False bash curl findutils git pkgconf-pkg-config python3-pip unzip which xz \
             mingw64-gcc mingw64-gcc-c++ mingw64-winpthreads-static
           pip install scons==4.10.1
 
@@ -117,8 +117,8 @@ jobs:
           gh release download 4.8-stable -R godotengine/godot -D official \
             -p Godot_v4.8-stable_win64.exe.zip -p Godot_v4.8-stable_export_templates.tpz
           cd official
-          unzip -q Godot_v4.8-stable_win64.exe.zip
-          unzip -q -j Godot_v4.8-stable_export_templates.tpz templates/windows_release_x86_64.exe
+          7z x -y Godot_v4.8-stable_win64.exe.zip > /dev/null
+          7z e -y -tzip Godot_v4.8-stable_export_templates.tpz templates/windows_release_x86_64.exe > /dev/null
           ls -l
 
       - name: Run the comparison
