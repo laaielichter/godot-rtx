@@ -52,7 +52,66 @@ Nanoseconds per operator, median of 3 alternating runs:
 - This branch: no reports. The broad test covers `match`, inner classes, lambdas, arrays, dictionaries, signals, casts,
   utility functions and object creation. That is no proof that the rest of the engine is free of such bugs.
 
-## Windows
+## Windows, 25 December 2026
 
-The results of the Windows builds, compared with the official 4.8-stable files, are in the notes of the
-[release](https://github.com/laaielichter/godot-rtx/releases/tag/4.8-stable-operator-race-fix).
+Run on a GitHub Actions machine. The first two compare the builds of the
+[release](https://github.com/laaielichter/godot-rtx/releases/tag/4.8-stable-operator-race-fix) with the official
+4.8-stable files. Untyped operators in the fixed template take up to about 0.4 ns longer; the upstream fix shows the
+same. Everything ran with `--headless`: the editor window and rendering were not tested.
+
+### Editor
+
+System: Windows-2025Server-10.0.26100-SP0, 4 threads, AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD
+
+| Build | Version | Runs | Survived | Exit codes |
+|---|---|---|---|---|
+| old | 4.8.stable.official.6b1d9928d | 5 | 0 | 0xc0000005, 0xc0000005, 0xc0000005, 0xc0000005, 0xc0000005 |
+| new | 4.8.stable.operator_race_fix.bde8f2f2e | 5 | 5 | 0x0, 0x0, 0x0, 0x0, 0x0 |
+
+Nanoseconds per operator, median of 5 alternating runs:
+
+| Test | old | new |
+|---|---|---|
+| int_add | 11.41 | 11.61 |
+| float_mul | 11.36 | 11.46 |
+| vector_add | 15.95 | 16.22 |
+| types_change | 16.51 | 16.48 |
+| empty_loop | 0.66 | 0.66 |
+
+### Export template
+
+System: Windows-2025Server-10.0.26100-SP0, 4 threads, AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD
+
+| Build | Version | Runs | Survived | Exit codes |
+|---|---|---|---|---|
+| old | 4.8.stable.official.6b1d9928d | 5 | 0 | 0xc0000005, 0xc0000005, 0xc0000005, 0xc0000005, 0xc0000005 |
+| new | 4.8.stable.operator_race_fix.bde8f2f2e | 5 | 5 | 0x0, 0x0, 0x0, 0x0, 0x0 |
+
+Nanoseconds per operator, median of 5 alternating runs:
+
+| Test | old | new |
+|---|---|---|
+| int_add | 10.81 | 11.24 |
+| float_mul | 10.73 | 11.00 |
+| vector_add | 12.19 | 12.11 |
+| types_change | 13.54 | 13.77 |
+| empty_loop | 0.61 | 0.61 |
+
+### Upstream PR 124887
+
+System: Windows-2025Server-10.0.26100-SP0, 4 threads, AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD
+
+| Build | Version | Runs | Survived | Exit codes |
+|---|---|---|---|---|
+| old | 4.8.dev.upstream-before.661972812 | 5 | 0 | 0xc0000005, 0xc0000005, 0xc0000005, 0xc0000005, 0xc0000005 |
+| pr124887 | 4.8.dev.upstream-pr124887.79043e726 | 5 | 5 | 0x0, 0x0, 0x0, 0x0, 0x0 |
+
+Nanoseconds per operator, median of 5 alternating runs:
+
+| Test | old | pr124887 |
+|---|---|---|
+| int_add | 10.59 | 11.14 |
+| float_mul | 10.43 | 11.00 |
+| vector_add | 11.89 | 12.37 |
+| types_change | 13.48 | 13.71 |
+| empty_loop | 0.61 | 0.61 |
